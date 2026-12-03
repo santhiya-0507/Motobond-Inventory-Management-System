@@ -125,12 +125,11 @@ function TapeCutting() {
             }
 
         } catch (err) {
-            setError(
+            const errorMessage =
                 err.response?.data?.message ||
-                "Tape cutting failed. Please try again."
-            );
-
+                "Tape cutting failed. Please try again.";
             await fetchData();
+            setError(errorMessage);
 
         } finally {
             setSubmitting(false);

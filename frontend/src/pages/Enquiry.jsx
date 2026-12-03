@@ -117,7 +117,7 @@ function Enquiry() {
                             onChange={handleChange}
                             placeholder="Enter phone number"
                             required
-                            pattern="[0-9+\-\s()]{7,20}"
+                            pattern="(?:[0-9]|\+|\s|\(|\)|-){7,20}"
                             title="Please enter a valid phone number"
                         />
                     </div>

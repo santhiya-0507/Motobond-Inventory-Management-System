@@ -63,8 +63,17 @@ function ProductManagement() {
         fetchProducts();
     }, []);
 
+    const productCategories = [...new Set(
+        products.map((product) => product.category).filter(Boolean)
+    )].sort((first, second) => first.localeCompare(second));
+    const selectedCategory = productCategories.includes(search) ? search : "";
+
     // SEARCH PRODUCTS
     const filteredProducts = products.filter((product) => {
+        if (selectedCategory) {
+            return product.category === selectedCategory;
+        }
+
         const keyword = search.toLowerCase();
 
         return (
@@ -465,15 +474,30 @@ function ProductManagement() {
                             </p>
                         </div>
 
-                        <div className="product-search">
-                            <Search size={18} />
+                        <div className="product-list-controls">
+                            <div className="product-search">
+                                <Search size={18} />
 
-                            <input
-                                type="text"
-                                placeholder="Search by name, SKU or category..."
-                                value={search}
+                                <input
+                                    type="text"
+                                    placeholder="Search by name, SKU or category..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                            </div>
+
+                            <select
+                                aria-label="Filter products by category"
+                                value={selectedCategory}
                                 onChange={(e) => setSearch(e.target.value)}
-                            />
+                            >
+                                <option value="">All categories</option>
+                                {productCategories.map((category) => (
+                                    <option key={category} value={category}>
+                                        {category}
+                                    </option>
+                                ))}
+                            </select>
                         </div>
 
                     </div>
